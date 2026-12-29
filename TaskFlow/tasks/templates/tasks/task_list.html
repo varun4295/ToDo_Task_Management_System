@@ -1,0 +1,556 @@
+
+{% extends 'tasks/base.html' %}
+
+{% block title %}All Tasks | TaskFlow{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<div class="mb-4">
+
+    <h1 class="page-heading">All Tasks</h1>
+
+    <p class="page-description">
+        View, search and manage all your tasks.
+    </p>
+
+</div>
+
+
+<!-- SEARCH AND FILTER -->
+<div class="content-card mb-4">
+
+    <form method="GET" action="{% url 'tasks:task_list' %}">
+
+        <div class="row g-3 align-items-end">
+
+            <!-- SEARCH -->
+            <div class="col-12 col-lg-3">
+
+                <label class="form-label">Search Task</label>
+
+                <div class="input-group">
+
+                    <span class="input-group-text bg-white">
+                        <i class="bi bi-search"></i>
+                    </span>
+
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Search by task name..."
+                        value="{{ search_query }}"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY FILTER -->
+            <div class="col-12 col-sm-6 col-lg-2">
+
+                <label class="form-label">Category</label>
+
+                <select name="category" class="form-select">
+
+                    <option value="">All Categories</option>
+
+                    {% for category in categories %}
+
+                        <option
+                            value="{{ category.id }}"
+                            {% if category_query == category.id|stringformat:"s" %}selected{% endif %}
+                        >
+                            {{ category.name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- ASSIGNEE FILTER -->
+            <div class="col-12 col-sm-6 col-lg-2">
+
+                <label class="form-label">Assignee</label>
+
+                <select name="assignee" class="form-select">
+
+                    <option value="">All Assignees</option>
+
+                    {% for person in assignees %}
+
+                        <option
+                            value="{{ person.id }}"
+                            {% if assignee_query == person.id|stringformat:"s" %}selected{% endif %}
+                        >
+                            {{ person.name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- STATUS FILTER -->
+            <div class="col-12 col-sm-6 col-lg-2">
+
+                <label class="form-label">Status</label>
+
+                <select name="status" class="form-select">
+
+                    <option value="">All Status</option>
+
+                    {% for value, label in status_choices %}
+
+                        <option
+                            value="{{ value }}"
+                            {% if status_query == value %}selected{% endif %}
+                        >
+                            {{ label }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- PRIORITY FILTER -->
+            <div class="col-12 col-sm-6 col-lg-2">
+
+                <label class="form-label">Priority</label>
+
+                <select name="priority" class="form-select">
+
+                    <option value="">All Priority</option>
+
+                    {% for value, label in priority_choices %}
+
+                        <option
+                            value="{{ value }}"
+                            {% if priority_query == value %}selected{% endif %}
+                        >
+                            {{ label }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- FILTER BUTTONS -->
+            <div class="col-12 col-sm-6 col-lg-3 d-flex gap-2">
+
+                <button
+                    type="submit"
+                    class="btn btn-primary flex-grow-1 filter-btn"
+                    title="Apply Filters"
+                >
+                    <i class="bi bi-search me-1"></i>
+                    <i class="bi bi-funnel me-1"></i>
+                </button>
+
+                <a
+                    href="{% url 'tasks:task_list' %}"
+                    class="btn btn-outline-secondary"
+                    title="Clear Filters"
+                >
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- TASK TABLE CARD -->
+<div class="content-card">
+
+    <!-- TABLE HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+
+        <h5 class="card-heading mb-0">
+            Task Records
+        </h5>
+
+        <span class="text-secondary small">
+            {{ page_obj.paginator.count }} tasks found
+        </span>
+
+    </div>
+
+
+    <!-- BULK DELETE FORM -->
+    <form
+        id="bulk-delete-form"
+        method="POST"
+        action="{% url 'tasks:task_bulk_delete' %}"
+        class="bulk-delete-form mb-3"
+    >
+
+        {% csrf_token %}
+
+        <button
+            type="submit"
+            id="bulk-delete-button"
+            class="btn btn-danger btn-sm"
+        >
+            <i class="bi bi-trash"></i>
+            Delete Selected
+        </button>
+
+        <span id="selected-count" class="ms-2 text-secondary small">
+            0 selected
+        </span>
+
+    </form>
+
+
+    <!-- TABLE -->
+    <div class="table-responsive">
+
+        <table class="table task-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+                    <th>
+                        <input
+                            type="checkbox"
+                            id="select-all-tasks"
+                            title="Select All Tasks"
+                        >
+                    </th>
+                    <th>Task</th>
+                    <th>Assignee</th>
+                    <th>Category</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Due Date</th>
+                    <th>Created At</th>
+                    <th>Updated At</th>
+                    <th>Completed At</th>
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for task in page_obj %}
+
+                    <tr>
+
+                        <!-- ID -->
+                        <td>
+                            {{ task.id }}
+                        </td>
+
+
+                        <!-- INDIVIDUAL CHECKBOX -->
+                        <td>
+
+                            <input
+                                type="checkbox"
+                                class="task-checkbox"
+                                name="task_ids"
+                                value="{{ task.pk }}"
+                                form="bulk-delete-form"
+                            >
+
+                        </td>
+
+
+                        <!-- TASK TITLE -->
+                        <td>
+
+                            <a
+                                href="{% url 'tasks:task_detail' task.pk %}"
+                                class="task-title"
+                            >
+                                {{ task.title }}
+                            </a>
+
+                        </td>
+
+
+                        <!-- ASSIGNEES -->
+                        <td>
+
+                            {% for person in task.assignees.all %}
+
+                                {{ person.name }}{% if not forloop.last %}, {% endif %}
+
+                            {% empty %}
+
+                                Unassigned
+
+                            {% endfor %}
+
+                        </td>
+
+
+                        <!-- CATEGORY -->
+                        <td>
+
+                            {% if task.category %}
+
+                                <span class="category-badge category-{{ task.category.name|slugify }}">
+                                    {{ task.category.name }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="category-badge category-default">
+                                    Uncategorized
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- STATUS -->
+                        <td>
+
+                            <span class="status-badge status-{{ task.status }}">
+                                {{ task.get_status_display }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- PRIORITY -->
+                        <td>
+
+                            <span class="priority-badge priority-{{ task.priority }}">
+                                {{ task.get_priority_display }}
+                            </span>
+
+                        </td>
+
+
+                        <!-- DUE DATE -->
+                        <td>
+                            {{ task.due_date|date:"d M Y"|default:"—" }}
+                        </td>
+
+
+                        <!-- CREATED AT -->
+                        <td>
+                            {{ task.created_at|date:"d M Y, h:i A" }}
+                        </td>
+
+
+                        <!-- UPDATED AT -->
+                        <td>
+                            {{ task.updated_at|date:"d M Y, h:i A"|default:"—" }}
+                        </td>
+
+
+                        <!-- COMPLETED AT -->
+                        <td>
+
+                            {% if task.completed_at %}
+
+                                {{ task.completed_at|date:"d-m-Y H:i" }}
+
+                            {% else %}
+
+                                Not completed
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <!-- ACTIONS -->
+                        <td>
+
+                            <div class="d-flex gap-2">
+
+                                <!-- EDIT -->
+                                <a
+                                    href="{% url 'tasks:task_update' task.pk %}"
+                                    class="action-btn edit-btn"
+                                    title="Edit Task"
+                                >
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+
+
+                                <!-- INDIVIDUAL DELETE -->
+                                <form
+                                    method="POST"
+                                    action="{% url 'tasks:task_delete' task.pk %}"
+                                    class="delete-task-form"
+                                >
+
+                                    {% csrf_token %}
+
+                                    <button
+                                        type="submit"
+                                        class="action-btn delete-btn"
+                                        title="Delete Task"
+                                    >
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+
+                {% empty %}
+
+                    <!-- EMPTY STATE -->
+                    <tr>
+
+                        <td colspan="12" class="text-center py-5">
+
+                            <i class="bi bi-inbox fs-1 text-secondary"></i>
+
+                            <h6 class="mt-3">
+                                No tasks found
+                            </h6>
+
+                            <p class="text-secondary small mb-0">
+                                No tasks match your search or filter criteria.
+                            </p>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- PAGINATION -->
+    {% if page_obj.has_other_pages %}
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-4">
+
+            <!-- PAGE INFORMATION -->
+            <span class="text-secondary small">
+
+                Page {{ page_obj.number }}
+                of {{ page_obj.paginator.num_pages }}
+
+            </span>
+
+
+            <!-- PAGINATION LINKS -->
+            <nav>
+
+                <ul class="pagination pagination-sm mb-0">
+
+
+                    <!-- PREVIOUS -->
+                    {% if page_obj.has_previous %}
+
+                        <li class="page-item">
+
+                            <a
+                                class="page-link"
+                                href="?search={{ search_query|urlencode }}&status={{ status_query|urlencode }}&priority={{ priority_query|urlencode }}&category={{ category_query|urlencode }}&assignee={{ assignee_query|urlencode }}&page={{ page_obj.previous_page_number }}"
+                            >
+                                Previous
+                            </a>
+
+                        </li>
+
+                    {% else %}
+
+                        <li class="page-item disabled">
+
+                            <span class="page-link">
+                                Previous
+                            </span>
+
+                        </li>
+
+                    {% endif %}
+
+
+                    <!-- PAGE NUMBERS -->
+                    {% for number in page_obj.paginator.page_range %}
+
+                        <li class="page-item {% if page_obj.number == number %}active{% endif %}">
+
+                            <a
+                                class="page-link"
+                                href="?search={{ search_query|urlencode }}&status={{ status_query|urlencode }}&priority={{ priority_query|urlencode }}&category={{ category_query|urlencode }}&assignee={{ assignee_query|urlencode }}&page={{ number }}"
+                            >
+                                {{ number }}
+                            </a>
+
+                        </li>
+
+                    {% endfor %}
+
+
+                    <!-- NEXT -->
+                    {% if page_obj.has_next %}
+
+                        <li class="page-item">
+
+                            <a
+                                class="page-link"
+                                href="?search={{ search_query|urlencode }}&status={{ status_query|urlencode }}&priority={{ priority_query|urlencode }}&category={{ category_query|urlencode }}&assignee={{ assignee_query|urlencode }}&page={{ page_obj.next_page_number }}"
+                            >
+                                Next
+                            </a>
+
+                        </li>
+
+                    {% else %}
+
+                        <li class="page-item disabled">
+
+                            <span class="page-link">
+                                Next
+                            </span>
+
+                        </li>
+
+                    {% endif %}
+
+                </ul>
+
+            </nav>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

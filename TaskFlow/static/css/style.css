@@ -1,0 +1,1008 @@
+
+/* =========================================
+   1. ROOT VARIABLES
+========================================= */
+
+:root {
+    --primary: #5b5ce2;
+    --primary-dark: #4546c9;
+
+    --sidebar: #151a2d;
+    --sidebar-text: #a5aec4;
+
+    --background: #f5f6fb;
+    --card: #ffffff;
+
+    --text: #20243a;
+    --muted: #8991a5;
+
+    --border: #e9ebf2;
+}
+
+
+/* =========================================
+   2. GLOBAL STYLES
+========================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+}
+
+.app-wrapper {
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   3. SIDEBAR
+========================================= */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+
+    width: 250px;
+
+    background: var(--sidebar);
+
+    padding: 22px 14px;
+
+    display: flex;
+    flex-direction: column;
+
+    z-index: 1000;
+}
+
+.sidebar-workspace {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    margin-top: 8px;
+    margin-bottom: 55px;
+
+    padding: 0 8px;
+
+    color: #aeb6ca;
+}
+
+.sidebar-workspace > span:last-child {
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.workspace-icon {
+    width: 32px;
+    height: 32px;
+
+    background: #303858;
+    color: #aeb9f5;
+
+    border-radius: 9px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    font-size: 15px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav-link-custom {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    padding: 15px 14px;
+
+    border-radius: 10px;
+
+    color: var(--sidebar-text);
+
+    font-size: 14px;
+
+    transition: all 0.2s ease;
+}
+
+.nav-link-custom i {
+    font-size: 17px;
+}
+
+.nav-link-custom:hover {
+    background: #252d47;
+    color: #ffffff;
+}
+
+.nav-link-custom.active {
+    background: #29314d;
+    color: #ffffff;
+
+    border-left: 3px solid #818cf8;
+
+    padding-left: 11px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.productivity-tip {
+    background: #252e49;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    margin: 10px 0;
+}
+
+.tip-heading {
+    color: #fbbf24;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.tip-heading i {
+    font-size: 15px;
+}
+
+.productivity-tip p {
+    color: #c7d2fe;
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    margin: 10px 0 0;
+}
+
+
+/* =========================================
+   4. MAIN CONTENT
+========================================= */
+
+.main-content {
+    margin-left: 250px;
+
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+
+    padding-top: 0;
+}
+
+
+/* =========================================
+   5. TOP HEADER
+========================================= */
+
+.topbar {
+    background: var(--sidebar);
+
+    width: 100%;
+    min-height: 123px;
+
+    margin: 0;
+
+    padding: 35px 38px;
+
+    border-bottom: 1px solid #303750;
+
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+}
+
+.topbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.topbar-brand-icon {
+    width: 52px;
+    height: 52px;
+
+    background: var(--primary);
+
+    border-radius: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+}
+
+.topbar-brand-icon i {
+    color: #ffffff;
+    font-size: 26px;
+}
+
+.topbar-brand-text h5 {
+    color: #ffffff;
+
+    font-size: 21px;
+    font-weight: 700;
+
+    margin: 0;
+}
+
+.topbar-brand-text p {
+    color: var(--sidebar-text);
+
+    font-size: 14px;
+
+    margin: 5px 0 0;
+}
+
+
+/* =========================================
+   6. PAGE CONTENT
+========================================= */
+
+.page-content {
+    padding: 34px 38px;
+    flex: 1;
+}
+
+.page-heading {
+    font-size: 27px;
+    font-weight: 700;
+
+    color: var(--text);
+
+    margin-bottom: 5px;
+}
+
+.page-description {
+    color: var(--muted);
+
+    font-size: 14px;
+
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   7. DJANGO MESSAGES
+========================================= */
+
+.message-container {
+    padding: 0 38px;
+}
+
+.message-container:empty {
+    display: none;
+}
+
+.message-container .alert {
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+
+/* =========================================
+   8. FOOTER
+========================================= */
+
+.footer {
+    padding: 20px 38px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+
+/* =========================================
+   9. CONTENT CARD
+========================================= */
+
+.content-card {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    padding: 25px;
+
+    box-shadow: 0 4px 15px rgba(20, 30, 60, 0.02);
+}
+
+
+/* =========================================
+   10. DASHBOARD STAT CARDS
+========================================= */
+
+.stat-card {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    padding: 22px;
+
+    height: 100%;
+
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 20px rgba(20, 30, 60, 0.06);
+}
+
+.stat-icon {
+    width: 44px;
+    height: 44px;
+
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    margin-bottom: 20px;
+}
+
+.stat-icon i {
+    font-size: 21px;
+}
+
+.stat-number {
+    color: var(--text);
+
+    font-size: 29px;
+    font-weight: 700;
+
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-icon.total {
+    background: #eeeeff;
+    color: #5b5ce2;
+}
+
+.stat-icon.todo {
+    background: #fff4dc;
+    color: #f59e0b;
+}
+
+.stat-icon.progress {
+    background: #e8f1ff;
+    color: #3b82f6;
+}
+
+.stat-icon.completed {
+    background: #e5f8ef;
+    color: #10b981;
+}
+
+
+/* =========================================
+   11. FILTER SECTION
+========================================= */
+
+.filter-card {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    padding: 24px;
+}
+
+.filter-card .form-label {
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.filter-card .form-control,
+.filter-card .form-select {
+    min-height: 43px;
+
+    border-color: #dce1ed;
+    border-radius: 9px;
+
+    font-size: 13px;
+}
+
+.filter-card .form-control:focus,
+.filter-card .form-select:focus {
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 3px rgba(91, 92, 226, 0.12);
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+}
+
+
+/* =========================================
+   12. TASK TABLE
+========================================= */
+
+.task-table-card {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    padding: 24px;
+
+    overflow-x: auto;
+}
+
+.task-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+}
+
+.task-table thead th {
+    background: #f7f8fc;
+
+    color: #77809a;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+
+    padding: 17px 12px;
+
+    border-bottom: 1px solid var(--border);
+
+    white-space: nowrap;
+}
+
+.task-table tbody td {
+    padding: 17px 12px;
+
+    border-bottom: 1px solid #edf0f5;
+
+    vertical-align: middle;
+
+    white-space: nowrap;
+}
+
+.task-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.task-table tbody tr:hover {
+    background: #fafbff;
+}
+
+.task-title-link {
+    color: var(--text);
+    font-weight: 600;
+
+    transition: color 0.2s ease;
+}
+
+.task-title-link:hover {
+    color: var(--primary);
+}
+
+
+/* =========================================
+   13. STATUS BADGES
+========================================= */
+
+.status-badge {
+    display: inline-block;
+
+    padding: 7px 11px;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.status-todo {
+    background: #fff3d8;
+    color: #b77900;
+}
+
+.status-in_progress {
+    background: #e6efff;
+    color: #2563eb;
+}
+
+.status-completed {
+    background: #e4f7ed;
+    color: #07884f;
+}
+
+
+/* =========================================
+   14. PRIORITY BADGES
+========================================= */
+
+.priority-badge {
+    display: inline-block;
+
+    padding: 7px 11px;
+
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.priority-high {
+    background: #ffe9ec;
+    color: #e11d48;
+}
+
+.priority-medium {
+    background: #fff3dc;
+    color: #d97706;
+}
+
+.priority-low {
+    background: #e5f7ed;
+    color: #059669;
+}
+
+
+/* =========================================
+   15. ACTION BUTTONS
+========================================= */
+
+.action-btn {
+    width: 35px;
+    height: 35px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+
+    border: 1px solid var(--border);
+    border-radius: 9px;
+
+    font-size: 14px;
+
+    transition: all 0.2s ease;
+}
+
+.action-btn:hover {
+    background: #f5f6fb;
+    transform: translateY(-1px);
+}
+
+.edit-btn {
+    color: #2563eb;
+}
+
+.edit-btn:hover {
+    color: #1d4ed8;
+}
+
+.delete-btn {
+    color: #dc2626;
+}
+
+.delete-btn:hover {
+    color: #b91c1c;
+}
+
+.edit-task-form,
+.delete-task-form {
+    display: inline;
+    margin: 0;
+}
+
+.edit-task-form button,
+.delete-task-form button {
+    border: none;
+    background: transparent;
+}
+
+
+/* =========================================
+   16. FORM STYLING
+========================================= */
+
+.content-card .form-label {
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    margin-bottom: 8px;
+}
+
+.content-card .form-control,
+.content-card .form-select {
+    min-height: 44px;
+
+    border: 1px solid #dce1ed;
+    border-radius: 9px;
+
+    font-size: 14px;
+}
+
+.content-card textarea.form-control {
+    min-height: 110px;
+}
+
+.content-card .form-control:focus,
+.content-card .form-select:focus {
+    border-color: var(--primary);
+
+    box-shadow: 0 0 0 3px rgba(91, 92, 226, 0.12);
+}
+
+
+/* =========================================
+   17. BUTTON STYLING
+========================================= */
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+.btn {
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 500;
+}
+
+
+/* =========================================
+   18. EMPTY STATE
+========================================= */
+
+.empty-state {
+    text-align: center;
+
+    padding: 45px 20px;
+
+    color: var(--muted);
+}
+
+.empty-state i {
+    font-size: 38px;
+
+    color: #a5aec4;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   19. PAGINATION
+========================================= */
+
+.pagination {
+    gap: 5px;
+}
+
+.pagination .page-link {
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    font-size: 13px;
+}
+
+.pagination .page-item.active .page-link {
+    background: var(--primary);
+    border-color: var(--primary);
+
+    color: #ffffff;
+}
+
+
+/* =========================================
+   20. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 992px) {
+
+    .page-content {
+        padding: 25px;
+    }
+
+    .topbar {
+        padding: 30px 25px;
+    }
+
+    .footer {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .message-container {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 72px;
+        padding: 22px 8px;
+    }
+
+    .sidebar-workspace {
+        justify-content: center;
+        padding: 0;
+        margin-bottom: 40px;
+    }
+
+    .sidebar-workspace > span:last-child {
+        display: none;
+    }
+
+    .nav-link-custom {
+        justify-content: center;
+        padding: 15px 8px;
+        font-size: 0;
+    }
+
+    .nav-link-custom i {
+        font-size: 19px;
+    }
+
+    .nav-link-custom.active {
+        padding-left: 5px;
+    }
+
+    .productivity-tip {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 72px;
+    }
+
+    .topbar {
+        width: 100%;
+        min-height: 100px;
+        padding: 20px;
+        margin: 0;
+    }
+
+    .topbar-brand {
+        gap: 12px;
+    }
+
+    .topbar-brand-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+    .topbar-brand-icon i {
+        font-size: 22px;
+    }
+
+    .topbar-brand-text h5 {
+        font-size: 18px;
+    }
+
+    .topbar-brand-text p {
+        font-size: 12px;
+    }
+
+    .page-content {
+        padding: 24px 18px;
+    }
+
+    .page-heading {
+        font-size: 23px;
+    }
+
+    .footer {
+        padding: 18px;
+    }
+
+    .message-container {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .task-table-card {
+        overflow-x: auto;
+    }
+
+}
+
+
+@media (max-width: 420px) {
+
+    .topbar {
+        padding: 18px 14px;
+    }
+
+    .topbar-brand {
+        gap: 10px;
+    }
+
+    .topbar-brand-text p {
+        font-size: 11px;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .filter-card {
+        padding: 18px;
+    }
+
+    .page-content {
+        padding: 20px 14px;
+    }
+
+}
+
+
+
+/* =========================================
+   CATEGORY BADGES
+========================================= */
+
+.category-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* DEVELOPMENT */
+.category-development {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+/* DESIGN */
+.category-design {
+    background: #f3e8ff;
+    color: #9333ea;
+}
+
+/* BUG FIXING */
+.category-bug-fixing {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* TESTING */
+.category-testing {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* LEARNING */
+.category-learning {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+/* DOCUMENTATION */
+.category-documentation {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+/* DEFAULT CATEGORY */
+.category-default {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+
+
+/* =========================================
+   CATEGORY SELECT COLORS
+========================================= */
+
+#id_category {
+    font-weight: 600;
+    border-width: 1px;
+}
+
+#id_category.category-development {
+    background-color: #e0f2fe;
+    color: #0369a1;
+}
+
+#id_category.category-design {
+    background-color: #f3e8ff;
+    color: #9333ea;
+}
+
+#id_category.category-bug-fixing {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+#id_category.category-testing {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+#id_category.category-learning {
+    background-color: #fef3c7;
+    color: #b45309;
+}
+
+#id_category.category-documentation {
+    background-color: #e0e7ff;
+    color: #4338ca;
+}

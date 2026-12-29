@@ -1,0 +1,52 @@
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python initialization files
+**/__init__.py
+
+# Virtual Environments
+.myenv/
+.set/
+venv/
+ENV/
+env/
+
+# Django migrations
+**/migrations/
+**/migrations/**
+
+# Django logs
+*.log
+local_settings.py
+
+# Environment variables
+.env
+
+# Database files
+*.sqlite3
+*.db
+
+# Media files
+media/
+
+# IDE settings
+.vscode/
+
+# OS files
+.DS_Store
+
+# Testing and coverage
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.cache/
+.pytest_cache/
+
+# Build files
+build/
+dist/
+*.egg-info/
