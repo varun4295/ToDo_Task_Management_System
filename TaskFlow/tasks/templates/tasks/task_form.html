@@ -1,0 +1,214 @@
+
+{% extends 'tasks/base.html' %}
+
+{% block title %}{{ page_title }} | TaskFlow{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+    <h1 class="page-heading">{{ page_title }}</h1>
+
+    <p class="page-description">
+        Add task information and organize your work.
+    </p>
+</div>
+
+<div class="content-card" style="max-width: 850px;">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="alert alert-danger">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        <div class="row g-3">
+
+            <!-- Task Title -->
+            <div class="col-12">
+
+                <label for="{{ form.title.id_for_label }}"
+                       class="form-label">
+                    Task Title *
+                </label>
+
+                {{ form.title }}
+
+                {% for error in form.title.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- Description -->
+            <div class="col-12">
+
+                <label for="{{ form.description.id_for_label }}"
+                       class="form-label">
+                    Description
+                </label>
+
+                {{ form.description }}
+
+                {% for error in form.description.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- Multiple Assignees -->
+            <div class="col-md-6">
+
+                <label for="{{ form.assignees.id_for_label }}"
+                       class="form-label">
+                    Assign Team Members
+                </label>
+
+                {{ form.assignees }}
+
+                <small class="text-muted d-block mt-2">
+                    Hold Ctrl (Linux/Windows) or Command (Mac)
+                    to select multiple people.
+                </small>
+
+                {% for error in form.assignees.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- NEW ASSIGNEE -->
+            <div class="col-md-6">
+
+                <label for="{{ form.new_assignee.id_for_label }}"
+                       class="form-label">
+                    Add New Assignee
+                </label>
+
+                {{ form.new_assignee }}
+
+                <small class="text-muted d-block mt-2">
+                    Enter a new team member's name.
+                    They will be added to the team and assigned to this task.
+                </small>
+
+                {% for error in form.new_assignee.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- Category -->
+            <div class="col-md-6">
+
+                <label for="{{ form.category.id_for_label }}"
+                       class="form-label">
+                    Category
+                </label>
+
+                {{ form.category }}
+
+                {% for error in form.category.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- Due Date -->
+            <div class="col-md-6">
+
+                <label for="{{ form.due_date.id_for_label }}"
+                       class="form-label">
+                    Due Date
+                </label>
+
+                {{ form.due_date }}
+
+                {% for error in form.due_date.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- Status -->
+            <div class="col-md-6">
+
+                <label for="{{ form.status.id_for_label }}"
+                       class="form-label">
+                    Status *
+                </label>
+
+                {{ form.status }}
+
+                {% for error in form.status.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+            <!-- Priority -->
+            <div class="col-md-6">
+
+                <label for="{{ form.priority.id_for_label }}"
+                       class="form-label">
+                    Priority *
+                </label>
+
+                {{ form.priority }}
+
+                {% for error in form.priority.errors %}
+                    <div class="text-danger small mt-1">
+                        {{ error }}
+                    </div>
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <hr class="my-4">
+
+        <div class="d-flex justify-content-end gap-2">
+
+            <a href="{% url 'tasks:task_list' %}"
+               class="btn btn-outline-secondary">
+                Cancel
+            </a>
+
+            <button type="submit"
+                    class="btn btn-primary px-4">
+
+                <i class="bi bi-check-lg me-1"></i>
+
+                {% if task %}
+                    Update Task
+                {% else %}
+                    Create Task
+                {% endif %}
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
